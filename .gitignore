@@ -1,0 +1,9 @@
+node_modules/
+artifacts/
+backups/
+*.log
+
+/.mimosa/
+/.workbuddy/
+/docs/activity-fix-validation.md
+/docs/superpowers/

@@ -1,0 +1,10 @@
+{
+  "id": "orbit",
+  "name": "Orbit",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "个人管理：仪表盘、日记系统与 Git 备份同步。",
+  "author": "Orbit",
+  "authorUrl": "",
+  "isDesktopOnly": false
+}

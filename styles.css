@@ -1,0 +1,397 @@
+/* Orbit 样式：全部限定在 Orbit 自身容器内，兼容浅色/深色主题 */
+
+.orbit-dashboard {
+  --orbit-accent: var(--interactive-accent);
+  --orbit-tint: color-mix(in srgb, var(--interactive-accent) 9%, var(--background-primary));
+  --orbit-border: var(--background-modifier-border);
+}
+.orbit-eyebrow { color: var(--text-muted); font-size: 11px; letter-spacing: .16em; font-weight: 650; line-height: 1.6; }
+.orbit-hint { color: var(--text-muted); font-size: 12px; line-height: 1.8; }
+.orbit-dashboard .orbit-btn { display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: 40px; height: auto; border-radius: 8px; padding: 9px 14px; line-height: 1.4; }
+.orbit-button-icon { display: inline-flex; align-items: center; flex-shrink: 0; }
+.orbit-button-icon svg { width: 15px; height: 15px; }
+.orbit-dashboard [role="button"]:focus-visible, .orbit-dashboard button:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .orbit-dashboard * { transition: none !important; animation: none !important; }
+}
+
+/* ── 仪表盘通用 ───────────────────────────────────────────── */
+
+.orbit-dashboard {
+  padding: var(--size-4-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-4);
+  overflow-y: auto;
+}
+
+.orbit-section {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  padding: var(--size-4-3);
+  background: var(--background-primary);
+}
+
+.orbit-section h3 {
+  margin: 0 0 var(--size-4-2);
+  font-size: var(--font-ui-medium);
+  color: var(--text-normal);
+}
+
+.orbit-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-4-2);
+  flex-wrap: wrap;
+  margin-bottom: var(--size-4-2);
+}
+
+.orbit-section-header h3 {
+  margin: 0;
+}
+
+.orbit-nav {
+  display: flex;
+  gap: var(--size-4-1);
+  flex-wrap: wrap;
+}
+
+.orbit-btn {
+  font-size: var(--font-ui-small);
+  padding: var(--size-2-2) var(--size-4-2);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  background: var(--background-secondary);
+  color: var(--text-normal);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.orbit-btn:hover {
+  background: var(--background-modifier-hover);
+}
+
+.orbit-btn:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 1px;
+}
+
+.orbit-btn:active {
+  background: var(--background-modifier-active);
+}
+
+/* ── 时间与日期 ───────────────────────────────────────────── */
+
+.orbit-time-section {
+  text-align: center;
+}
+
+.orbit-clock {
+  font-size: 2.4em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-normal);
+  line-height: 1.2;
+}
+
+.orbit-date-line {
+  margin-top: var(--size-4-1);
+  color: var(--text-muted);
+  font-size: var(--font-ui-medium);
+}
+
+/* ── 快速操作 ─────────────────────────────────────────────── */
+
+.orbit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-4-2);
+}
+
+/* ── 日历 ─────────────────────────────────────────────────── */
+
+.orbit-cal-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.orbit-cal-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.orbit-cal-head .orbit-cal-cell {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  text-align: center;
+  padding: var(--size-2-1) 0;
+}
+
+.orbit-cal-day {
+  position: relative;
+  min-height: 2.2em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-s);
+  cursor: pointer;
+  background: var(--background-secondary);
+  color: var(--text-normal);
+  font-size: var(--font-ui-small);
+  transition: background-color 0.15s ease;
+}
+
+.orbit-cal-day:hover {
+  background: var(--background-modifier-hover);
+}
+
+.orbit-cal-day:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 1px;
+}
+
+.orbit-cal-day.is-outside {
+  color: var(--text-faint);
+  background: transparent;
+}
+
+.orbit-cal-day.is-today {
+  outline: 2px solid var(--interactive-accent);
+  font-weight: 600;
+}
+
+.orbit-cal-day.has-note {
+  background: var(--background-modifier-border);
+}
+
+.orbit-cal-dot {
+  position: absolute;
+  bottom: 3px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--interactive-accent);
+}
+
+/* ── 热力图 ───────────────────────────────────────────────── */
+
+.orbit-heatmap-wrap {
+  overflow-x: auto;
+  padding-bottom: var(--size-4-1);
+}
+
+.orbit-heat-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: auto repeat(7, 12px);
+  gap: 3px;
+  width: max-content;
+}
+
+.orbit-heat-months {
+  display: grid;
+  grid-auto-flow: column;
+  gap: 3px;
+  grid-column: 1 / -1;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+  height: 1.4em;
+}
+
+.orbit-heat-month {
+  white-space: nowrap;
+}
+
+.orbit-heat-week {
+  display: grid;
+  grid-template-rows: repeat(7, 12px);
+  grid-row: 2 / span 7;
+  gap: 3px;
+}
+
+.orbit-heat-cell {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--background-modifier-border);
+  cursor: pointer;
+}
+
+.orbit-heat-cell.level-empty {
+  background: transparent;
+  cursor: default;
+}
+
+.orbit-heat-cell.level-0 {
+  background: var(--background-modifier-border);
+}
+
+.orbit-heat-cell.level-1 {
+  background: rgba(64, 196, 99, 0.35);
+}
+
+.orbit-heat-cell.level-2 {
+  background: rgba(64, 196, 99, 0.6);
+}
+
+.orbit-heat-cell.level-3 {
+  background: rgba(48, 164, 79, 0.85);
+}
+
+.orbit-heat-cell.level-4 {
+  background: rgb(33, 128, 58);
+}
+
+.orbit-heat-legend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: var(--size-4-2);
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+}
+
+.orbit-heat-tooltip {
+  position: fixed;
+  z-index: var(--layer-popover);
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  padding: var(--size-2-2) var(--size-4-2);
+  font-size: var(--font-ui-smaller);
+  color: var(--text-normal);
+  box-shadow: var(--shadow-s);
+  pointer-events: none;
+  max-width: 240px;
+}
+
+/* ── 统计与最近活动 ───────────────────────────────────────── */
+
+.orbit-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: var(--size-4-2);
+}
+
+.orbit-stat-item {
+  background: var(--background-secondary);
+  border-radius: var(--radius-s);
+  padding: var(--size-4-2);
+}
+
+.orbit-stat-label {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+}
+
+.orbit-stat-value {
+  font-size: var(--font-ui-medium);
+  color: var(--text-normal);
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.orbit-recent-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-2-2);
+}
+
+.orbit-recent-link {
+  cursor: pointer;
+  color: var(--text-accent);
+}
+
+.orbit-recent-link:hover {
+  text-decoration: underline;
+}
+
+.orbit-recent-time {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+/* ── 设置页 ───────────────────────────────────────────────── */
+
+.orbit-settings-section {
+  margin-bottom: var(--size-4-6);
+  border-top: 1px solid var(--background-modifier-border);
+  padding-top: var(--size-4-3);
+}
+
+.orbit-settings-desc {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.orbit-path-preview {
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+  background: var(--background-secondary);
+  border-radius: var(--radius-s);
+  padding: var(--size-4-2);
+  margin-bottom: var(--size-4-2);
+  word-break: break-all;
+}
+
+.orbit-path-preview.is-error {
+  color: var(--text-error);
+}
+
+.orbit-git-status {
+  background: var(--background-secondary);
+  border-radius: var(--radius-s);
+  padding: var(--size-4-2);
+  margin-bottom: var(--size-4-3);
+  font-size: var(--font-ui-small);
+}
+
+.orbit-git-status-row {
+  display: flex;
+  gap: var(--size-4-2);
+  padding: 2px 0;
+}
+
+.orbit-git-status-label {
+  color: var(--text-muted);
+  min-width: 7em;
+}
+
+.orbit-git-status-error {
+  margin-top: var(--size-4-1);
+  color: var(--text-error);
+  word-break: break-all;
+}
+
+/* ── 弹窗 ─────────────────────────────────────────────────── */
+
+.orbit-sync-warning {
+  background: var(--background-modifier-error);
+  border-radius: var(--radius-s);
+  padding: var(--size-4-2);
+  margin: var(--size-4-2) 0;
+  font-size: var(--font-ui-small);
+  color: var(--text-normal);
+}
+
+.orbit-change-list {
+  max-height: 260px;
+  overflow-y: auto;
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-smaller);
+  margin: 0 0 var(--size-4-2);
+  padding-left: var(--size-4-4);
+}
+
+.orbit-modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--size-4-2);
+  margin-top: var(--size-4-4);
+}
